@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Police Academy Sandy Shores</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">PA</div>
+          <div>
+            <h1>Police Academy</h1>
+            <p>Sandy Shores</p>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-link active" data-view="dashboard">Tableau de bord</button>
+          <button class="nav-link" data-view="candidates">Candidats</button>
+          <button class="nav-link" data-view="sport">Epreuve Sport</button>
+          <button class="nav-link" data-view="situation">Mises en Situation</button>
+          <button class="nav-link" data-view="discovery">Decouverte</button>
+          <button class="nav-link" data-view="recap">Recapitulatif</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Gestion de session</p>
+            <h2 id="viewTitle">Tableau de bord</h2>
+          </div>
+          <div class="actions">
+            <button id="addCandidateBtn" class="primary">Ajouter candidat</button>
+            <button id="resetBtn" class="danger">Reinitialiser</button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view active">
+          <div class="stats-grid">
+            <div class="stat">
+              <span>Inscrits</span>
+              <strong id="statTotal">0</strong>
+            </div>
+            <div class="stat">
+              <span>Valides</span>
+              <strong id="statValid">0</strong>
+            </div>
+            <div class="stat">
+              <span>Refuses</span>
+              <strong id="statRefused">0</strong>
+            </div>
+            <div class="stat">
+              <span>Moyenne /20</span>
+              <strong id="statAverage">0</strong>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Repartition automatique</h3>
+              <button id="rebalanceBtn">Recalculer dispatch</button>
+            </div>
+            <div class="dispatch-grid" id="dispatchStats"></div>
+          </div>
+        </section>
+
+        <section id="candidates" class="view">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Liste candidats</h3>
+              <p>Le dispatch se remplit automatiquement selon le grade.</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>N</th>
+                    <th>Matricule</th>
+                    <th>Prenom - Nom</th>
+                    <th>Registre</th>
+                    <th>Grade</th>
+                    <th>Dispatch</th>
+                    <th>Decision</th>
+                    <th>Note /20</th>
+                  </tr>
+                </thead>
+                <tbody id="candidateRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="sport" class="view"></section>
+        <section id="situation" class="view"></section>
+        <section id="discovery" class="view"></section>
+
+        <section id="recap" class="view">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Recapitulatif final</h3>
+              <p>Commentaires fusionnes et decisions colorees.</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>N</th>
+                    <th>Matricule</th>
+                    <th>Prenom - Nom</th>
+                    <th>Grade</th>
+                    <th>Decision</th>
+                    <th>Note /20</th>
+                    <th>Commentaires</th>
+                  </tr>
+                </thead>
+                <tbody id="recapRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="examTemplate">
+      <div class="panel">
+        <div class="panel-head">
+          <h3></h3>
+          <p>Notes sur 2, malus negatif, commentaire par candidat.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>N</th>
+                <th>Prenom - Nom</th>
+                <th>Respect</th>
+                <th>Reactivite</th>
+                <th>Technique</th>
+                <th>Bonus</th>
+                <th>Malus</th>
+                <th>Note /20</th>
+                <th>Commentaire</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
